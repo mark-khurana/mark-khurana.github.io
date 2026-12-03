@@ -20,8 +20,8 @@ library(kableExtra)
 # Google Scholar ID
 my_id <- "gQg4gOcAAAAJ"
 
-# Fetch publications and sort by year descending
-my_pubs <- get_publications(my_id) %>% arrange(desc(year))
+# Fetch publications in Google Scholar's "sort by year" order (newest first)
+my_pubs <- get_publications(my_id, sortby = "year", flush = TRUE)
 
 # Ensure pub_url exists
 if(!"pub_url" %in% colnames(my_pubs)) my_pubs$pub_url <- NA_character_
